@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+# Xcode / Safari build artifacts
+*.xcworkspace
+*.xcodeproj
+DerivedData/
+build/
+
+# Logs / Editor
+*.log
+.vscode/
+.idea/

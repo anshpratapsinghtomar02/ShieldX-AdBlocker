@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldX v2.0</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="ShieldX" class="brand-logo">
+        <div>
+          <h1>ShieldX</h1>
+          <p>Multi-Layer Ad &amp; Tracker Shield</p>
+        </div>
+      </div>
+      <span class="version">V2.0</span>
+    </header>
+
+    <section class="hero" id="heroCard">
+      <div class="hero-top">
+        <div class="hero-status">
+          <span class="status-dot" id="statusDot"></span>
+          <div>
+            <h2 id="statusTitle">Protection Active</h2>
+            <p id="statusSub">All shields operational</p>
+          </div>
+        </div>
+        <label class="switch" title="Master Shield Toggle">
+          <input type="checkbox" id="masterToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="site-bar" id="siteBar">
+        <div class="site-info">
+          <span class="site-label">Current site</span>
+          <strong id="siteHost">—</strong>
+        </div>
+        <div class="site-actions">
+          <button type="button" class="btn btn-ghost" id="whitelistBtn" disabled>Trust Site</button>
+          <button type="button" class="btn btn-accent" id="zapperBtn" disabled>Zap Ad</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="overview">Overview</button>
+      <button type="button" class="tab" data-tab="shields">Shields</button>
+      <button type="button" class="tab" data-tab="custom">Custom</button>
+    </nav>
+
+    <section class="tab-panel active" id="panel-overview">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">This Page</span>
+          <strong class="stat-value" id="pageBlocked">0</strong>
+          <span class="stat-sub">Blocked here</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Blocked</span>
+          <strong class="stat-value" id="totalBlocked">0</strong>
+          <span class="stat-sub" id="dataSaved">0 KB saved</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">YT &amp; Spotify</span>
+          <strong class="stat-value" id="mediaBlocked">0</strong>
+          <span class="stat-sub">Ads neutralized</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Trackers &amp; Popups</span>
+          <strong class="stat-value" id="trackerBlocked">0</strong>
+          <span class="stat-sub" id="privacySub">0 URLs cleaned</span>
+        </div>
+      </div>
+
+      <div class="tip-box" id="tipBox">
+        <strong>Safari Tip:</strong> Enable <em>Always Allow on Every Website</em> in Safari &rarr; Settings &rarr; Extensions &rarr; ShieldX, then reload the tab.
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-shields">
+      <div class="toggle-list">
+        <div class="toggle-item">
+          <div>
+            <strong>Ad Network Shield</strong>
+            <span>Blocks 275+ ad servers &amp; popunders</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="ruleset:ad_rules"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>Tracker &amp; Pixel Blocker</strong>
+            <span>Stops analytics, pixels &amp; session replay</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="ruleset:tracker_rules"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>YouTube Ad Patcher &amp; Skipper</strong>
+            <span>Strips player ad JSON &amp; auto-skips</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="youtube"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>Spotify Web Ad Blocker</strong>
+            <span>Blocks ad-logic &amp; auto-mutes audio ads</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="spotify"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>Cosmetic Element Hider</strong>
+            <span>Hides sponsored cards &amp; empty ad boxes</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="cosmetic"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>Cookie &amp; Annoyance Killer</strong>
+            <span>Removes consent modals &amp; scroll locks</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="annoyances"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>Popup &amp; Clickjack Shield</strong>
+            <span>Blocks fake overlays &amp; ad popunders</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="popups"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>Anti-Adblock Defuser</strong>
+            <span>Prevents "disable adblocker" nags</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="antiAdblock"><span class="slider"></span></label>
+        </div>
+        <div class="toggle-item">
+          <div>
+            <strong>URL Tracking Param Stripper</strong>
+            <span>Removes utm_*, fbclid, gclid, si</span>
+          </div>
+          <label class="switch sm"><input type="checkbox" data-setting="stripParams"><span class="slider"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-custom">
+      <form class="block-form" id="customDomainForm">
+        <input type="text" id="customDomainInput" placeholder="Block domain (e.g. ads.site.com)" autocomplete="off">
+        <button type="submit" class="btn btn-accent">Block</button>
+      </form>
+      <p class="form-msg" id="customMsg"></p>
+
+      <div class="list-header">
+        <span>Custom Blocked Domains</span>
+        <span class="pill" id="customCount">0</span>
+      </div>
+      <ul class="domain-list" id="customDomainList"></ul>
+
+      <div class="zapped-row">
+        <span id="zappedInfo">0 zapped elements on this site</span>
+        <button type="button" class="btn btn-ghost" id="clearZappedBtn" disabled>Clear Zapped</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>ShieldX Engine</span>
+      <button type="button" class="link-btn" id="resetStatsBtn">Reset Stats</button>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
